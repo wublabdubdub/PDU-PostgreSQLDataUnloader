@@ -25,11 +25,7 @@
 
 ## 🎯 What is PDU?
 
-[**PostgreSQL DUL (PDU)**](https://dul.net.cn/postgresql/) is a production-proven physical data recovery engine for PostgreSQL. The open-source edition in this repository supports PostgreSQL 14–18—exporting tables offline when an instance refuses to start and scanning available WAL files to pull back accidentally deleted or updated rows without slow full PITR replay.
-
-Hit a production outage? Freeze writes first and check the [PostgreSQL data recovery guide on DUL](https://dul.net.cn/en/postgresql-data-recovery/). When data files are gone (`rm -rf`, `DROP TABLE`, `TRUNCATE`, or `DROP DATABASE`) with no usable backup, DUL experts deploy the full commercial PDU Pro/Enterprise engine (PostgreSQL 9–19) to scan read-only disk images and rebuild surviving core tables—call **`+86 152 5185 3831`** or reach the [DUL recovery team](https://dul.net.cn/contact/) immediately.
-
-For unbootable instances with incomplete backups, use the [5-minute recovery handoff checklist (Chinese)](https://dul.net.cn/postgresql-recovery-service-handoff/) to lock down your files and prioritize core tables.
+[**PostgreSQL DUL (PDU)**](https://dul.net.cn/postgresql/) is an open-source physical data recovery and extraction tool for PostgreSQL (versions 14–18). It reads PostgreSQL data files directly to export tables offline when an instance refuses to start, and scans available WAL files to recover accidentally deleted or updated rows without full PITR replay.
 
 ### 💔 The Problem
 
@@ -80,7 +76,7 @@ PDU handles **three critical disaster scenarios** with **two recovery methods**:
 
 | Scenario | What Happened | PDU Solution | Guide |
 |----------|---------------|--------------|-------|
-| ▸ **Database Corruption** | PostgreSQL won't start due to catalog/file corruption | Extract data directly from damaged files | [Read →](https://dul.net.cn/postgresql-offline-export/) · [1.5 TB case (Chinese)](https://dul.net.cn/postgresql-postgis-offline-export-case/) |
+| ▸ **Database Corruption** | PostgreSQL won't start due to catalog/file corruption | Extract data directly from damaged files | [Read →](https://dul.net.cn/postgresql-offline-export/) |
 | ▸ **Accidental DELETE/UPDATE** | Wrong `DELETE`/`UPDATE` executed in production | Scan available WAL files for deleted rows or earlier field values | [Read →](https://dul.net.cn/postgresql-deleted-rows-field-notes/) |
 | ▸ **Data File Loss** | Specific data files deleted or corrupted | Rebuild data from remaining files | [Read →](https://dul.net.cn/postgresql-data-file-deleted/) |
 
@@ -296,7 +292,7 @@ See the [PostgreSQL recovery workflows on the DUL website](https://dul.net.cn/en
 | **Corrupted Database** | Entire database broken—reconstruct catalog and data | [Open Guide →](https://dul.net.cn/postgresql-offline-export/) |
 | **Deleted Records** | Check available WAL files for deleted rows | [Open Guide →](https://dul.net.cn/postgresql-deleted-rows-field-notes/) |
 | **Updated Records** | Check available WAL files for values before the update | [Open Guide →](https://dul.net.cn/recovery/pgdul/#section-2) |
-| **No Backup: DELETE / DROP TABLE / DROP DATABASE** | Compare PITR, pg_dirtyread, pg_filedump, PDU, and professional recovery | [Decision Guide →](docs/POSTGRESQL_RECOVERY_WITHOUT_BACKUP_ZH.md) |
+| **No Backup: DELETE / DROP TABLE / DROP DATABASE** | Compare PITR, pg_dirtyread, pg_filedump, and PDU capabilities and boundaries | [Decision Guide →](docs/POSTGRESQL_RECOVERY_WITHOUT_BACKUP_ZH.md) |
 
 ---
 
@@ -339,8 +335,6 @@ ls -la /var/lib/postgresql/15/main
 **Q: WAL scanning (`scan <table>`) returns no results**
 
 A: Set `ARCHIVE_DEST` in `pdu.ini` to the directory containing the WAL files you want PDU to scan. If PostgreSQL WAL archiving was disabled, use a preserved copy of `pg_wal` if the relevant files are still readable. Check that the files selected for scanning cover the DELETE or UPDATE. PDU can then look for deleted rows or earlier field values.
-
-[Case study: recovering about 350,000 PostgreSQL rows without WAL archiving (Chinese)](https://dul.net.cn/postgresql-delete-recovery-without-wal-archive/)
 
 **Q: Exported CSV files contain garbled characters**
 
@@ -441,22 +435,10 @@ Copyright © 2024-2025
 
 ## 🔗 Links & Resources
 
-- **🌐 Official Website**: [dul.net.cn](https://dul.net.cn/postgresql/) · **🚨 Emergency Recovery Hotline**: `+86 152 5185 3831` ([Contact Experts](https://dul.net.cn/contact/))
-- [PostgreSQL DROP TABLE recovery without a backup (Chinese)](https://dul.net.cn/postgresql-drop-table-recovery-without-backup/)
-- [PostgreSQL TRUNCATE recovery without a backup (Chinese)](https://dul.net.cn/postgresql-truncate-recovery/)
-- [Case study: exporting 2.9 million rows with zero errors after a PostgreSQL TRUNCATE (Chinese)](https://dul.net.cn/postgresql-truncate-290w-rows/)
-- [PostgreSQL data file recovery without a backup (Chinese)](https://dul.net.cn/postgresql-data-file-deleted/)
-- [Recovery after a PostgreSQL Docker volume is deleted (Chinese)](https://dul.net.cn/postgresql-docker-volume-recovery/)
-- [PostgreSQL missing historical rows without a backup (Chinese)](https://dul.net.cn/postgresql-missing-rows/)
-- [PostgreSQL recovery tool comparison (Chinese)](https://dul.net.cn/postgresql-data-recovery-tools/)
-- [PostgreSQL backup and WAL coverage checks (Chinese)](https://dul.net.cn/postgresql-backup-wal-gap/)
-- [PostgreSQL recovery evaluation and delivery validation (Chinese)](https://dul.net.cn/postgresql-data-recovery-service-cost-success-rate/)
-- [Database Disaster Recovery book series (Chinese)](https://dul.net.cn/docs/)
+- **🌐 Official Website**: [dul.net.cn](https://dul.net.cn/postgresql/)
 - **⚡ Features Overview**: [dul.net.cn/postgresql/](https://dul.net.cn/postgresql/)
 - **🚀 Quick Start Guide**: [dul.net.cn/quickstart/](https://dul.net.cn/quickstart/)
-- **🧭 No-Backup Recovery Decision Guide**: [DELETE / DROP TABLE / DROP DATABASE](https://dul.net.cn/recovery/pgdul/)
-- [Case study: 123 core tables recovered after an accidental PostgreSQL DROP DATABASE (Chinese)](https://dul.net.cn/postgresql-drop-database-core-tables/)
-- [PostgreSQL frontline disaster recovery cases (Chinese)](https://dul.net.cn/postgresql-data-recovery-cases/)
+- **📚 Documentation**: [dul.net.cn/recovery/pgdul/](https://dul.net.cn/recovery/pgdul/)
 - **💬 GitHub Issues**: [github.com/wublabdubdub/PDU-PostgresqlDataUnloader/issues](https://github.com/wublabdubdub/PDU-PostgresqlDataUnloader/issues)
 - **📂 GitHub Repository**: [github.com/wublabdubdub/PDU-PostgresqlDataUnloader](https://github.com/wublabdubdub/PDU-PostgresqlDataUnloader)
 
@@ -510,11 +492,7 @@ Visit [dul.net.cn](https://dul.net.cn/postgresql/) for comprehensive guides, or 
 
 ## 🎯 PDU 是什么？
 
-[**PostgreSQL DUL（PDU）**](https://dul.net.cn/postgresql/) 是历经大量生产灾难实战打磨的 PostgreSQL 底层数据恢复引擎。本仓库开源版支持 PostgreSQL 14–18，无需启动实例即可离线直提表数据，并直接解析现存 WAL 精准捞回误删或误更新的原始记录，远快于传统 PITR。
-
-生产库已经出事？第一时间停止原盘写入，立即查看 [DUL 官网 PostgreSQL 灾难抢救指南](https://dul.net.cn/recovery/pgdul/)。面对 `rm -rf`、`DROP TABLE`、`TRUNCATE`、`DROP DATABASE`、数据字典全毁或勒索加密等无备份极端现场，DUL 团队动用全功能商业版 PDU（支持 PostgreSQL 9–19 及主流国产兼容库）在只读盘镜像上扫盘重组、优先拉起核心业务——紧急事故直接致电 **`+86 152 5185 3831`** 或前往 [联系恢复专家](https://dul.net.cn/contact/)。
-
-实例彻底起不来且备份残缺时，可按 [紧急现场 5 分钟交接清单](https://dul.net.cn/postgresql-recovery-service-handoff/) 快速封存 `PGDATA`、`pg_wal` 与表空间并锁定核心表优先级。
+[**PostgreSQL DUL（PDU）**](https://dul.net.cn/postgresql/) 是一款开源的 PostgreSQL（支持 14–18）底层数据提取与灾难恢复工具。它无需启动数据库实例即可直接读取底层数据文件离线导出表数据，并支持解析现存 WAL 文件找回误删或误更新的行记录，避免耗时的整库 PITR 重放。
 
 ### 💔 问题场景
 
@@ -565,7 +543,7 @@ PDU 使用**两种恢复方法**处理**三种关键灾难场景**：
 
 | 场景 | 发生了什么 | PDU 解决方案 | 指南 |
 |------|-----------|--------------|------|
-| ▸ **数据库损坏** | PostgreSQL 因目录/文件损坏无法启动 | 直接从损坏文件中提取数据 | [查看 →](https://dul.net.cn/postgresql-offline-export/) · [1.5 TB 离线恢复案例](https://dul.net.cn/postgresql-postgis-offline-export-case/) |
+| ▸ **数据库损坏** | PostgreSQL 因目录/文件损坏无法启动 | 直接从损坏文件中提取数据 | [查看 →](https://dul.net.cn/postgresql-offline-export/) |
 | ▸ **误执行 DELETE/UPDATE** | 在生产环境执行了错误的 `DELETE`/`UPDATE` | 检查现存 WAL 文件中的误删记录或更新前的字段值 | [查看 →](https://dul.net.cn/postgresql-deleted-rows-field-notes/) |
 | ▸ **数据文件丢失** | 特定数据文件被删除或损坏 | 从剩余文件重建数据 | [查看 →](https://dul.net.cn/postgresql-data-file-deleted/) |
 
@@ -780,7 +758,7 @@ PDU> restore upd <TxID>;         -- 恢复 UPDATE 前的值
 | **数据库损坏** | 整个数据库损坏或字典全毁——重建目录并导出数据 | [打开指南 →](https://dul.net.cn/postgresql-offline-export/) |
 | **记录误删** | 直接解析现存 WAL 精准捞回被删原始行 | [打开指南 →](https://dul.net.cn/postgresql-deleted-rows-field-notes/) |
 | **记录误更新** | 解析现存 WAL 还原 UPDATE 前的原始字段值 | [打开指南 →](https://dul.net.cn/recovery/pgdul/#section-2) |
-| **无备份：DELETE / DROP TABLE / DROP DATABASE** | 黄金止损、工具选型对比与专家抢救路径 | [查看抢救指南 →](docs/POSTGRESQL_RECOVERY_WITHOUT_BACKUP_ZH.md) |
+| **无备份：DELETE / DROP TABLE / DROP DATABASE** | 工具选型与适用边界对比 | [查看对比文档 →](docs/POSTGRESQL_RECOVERY_WITHOUT_BACKUP_ZH.md) |
 
 ---
 
@@ -823,8 +801,6 @@ ls -la /var/lib/postgresql/15/main
 **问：WAL 扫描（`scan <表>`）返回无结果**
 
 答：将 `pdu.ini` 中的 `ARCHIVE_DEST` 指向已封存的 WAL 目录。即使未开启 WAL 归档，只要停库及时、`pg_wal` 副本中仍留着误操作窗口的日志段，一样可以直接指向该 `pg_wal` 副本用 PDU 精准捞回误删或误更新前的记录。
-
-[实战复盘：PostgreSQL 未开 WAL 归档，3 小时捞回约 35 万条误删记录](https://dul.net.cn/postgresql-delete-recovery-without-wal-archive/)
 
 **问：导出的 CSV 文件包含乱码**
 
@@ -925,22 +901,10 @@ sudo yum install gcc lz4-devel zlib-devel
 
 ## 🔗 链接与资源
 
-- **🌐 官方网站**：[dul.net.cn](https://dul.net.cn/postgresql/) · **🚨 紧急恢复热线**：`+86 152 5185 3831`（[直连恢复专家](https://dul.net.cn/contact/)）
-- [PostgreSQL 误删表后的无备份数据恢复](https://dul.net.cn/postgresql-drop-table-recovery-without-backup/)
-- [PostgreSQL 误执行 TRUNCATE 后的无备份数据恢复](https://dul.net.cn/postgresql-truncate-recovery/)
-- [实战战绩：PostgreSQL 无备份清表 0 失败抢回 290 万行](https://dul.net.cn/postgresql-truncate-290w-rows/)
-- [PostgreSQL 数据文件被删后的无备份数据恢复](https://dul.net.cn/postgresql-data-file-deleted/)
-- [Docker 中 PostgreSQL 数据卷误删后的抢救指南](https://dul.net.cn/postgresql-docker-volume-recovery/)
-- [PostgreSQL 历史记录消失时的排查与找回](https://dul.net.cn/postgresql-missing-rows/)
-- [PostgreSQL 无备份恢复工具实战对比](https://dul.net.cn/postgresql-data-recovery-tools/)
-- [PostgreSQL 备份与 WAL 断链止损指南](https://dul.net.cn/postgresql-backup-wal-gap/)
-- [PostgreSQL 恢复评估与交付验收标准](https://dul.net.cn/postgresql-data-recovery-service-cost-success-rate/)
-- [《数据库灾难恢复丛书》](https://dul.net.cn/docs/)
-- **⚡ 引擎能力概览**：[dul.net.cn/postgresql/](https://dul.net.cn/postgresql/)
+- **🌐 官方网站**：[dul.net.cn](https://dul.net.cn/postgresql/)
+- **⚡ 功能特性概览**：[dul.net.cn/postgresql/](https://dul.net.cn/postgresql/)
 - **🚀 快速开始指南**：[dul.net.cn/quickstart/](https://dul.net.cn/quickstart/)
-- **🧭 无备份抢救指南**：[DELETE / DROP TABLE / DROP DATABASE](https://dul.net.cn/recovery/pgdul/)
-- [实战战绩：PG 18 整库误删救回 123 张核心业务表](https://dul.net.cn/postgresql-drop-database-core-tables/)
-- [PostgreSQL 一线生产灾难实战案例](https://dul.net.cn/postgresql-data-recovery-cases/)
+- **📚 技术文档**：[dul.net.cn/recovery/pgdul/](https://dul.net.cn/recovery/pgdul/)
 - **💬 GitHub Issues**：[github.com/wublabdubdub/PDU-PostgresqlDataUnloader/issues](https://github.com/wublabdubdub/PDU-PostgresqlDataUnloader/issues)
 - **📂 GitHub 仓库**：[github.com/wublabdubdub/PDU-PostgresqlDataUnloader](https://github.com/wublabdubdub/PDU-PostgresqlDataUnloader)
 
