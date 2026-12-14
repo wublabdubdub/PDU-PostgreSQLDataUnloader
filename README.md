@@ -292,7 +292,7 @@ See the [PostgreSQL recovery workflows on the DUL website](https://dul.net.cn/en
 | **Corrupted Database** | Entire database broken—reconstruct catalog and data | [Open Guide →](https://dul.net.cn/postgresql-offline-export/) |
 | **Deleted Records** | Check available WAL files for deleted rows | [Open Guide →](https://dul.net.cn/postgresql-deleted-rows-field-notes/) |
 | **Updated Records** | Check available WAL files for values before the update | [Open Guide →](https://dul.net.cn/recovery/pgdul/#section-2) |
-| **No Backup: DELETE / DROP TABLE / DROP DATABASE** | Compare PITR, pg_dirtyread, pg_filedump, and PDU capabilities and boundaries | [Decision Guide →](docs/POSTGRESQL_RECOVERY_WITHOUT_BACKUP_ZH.md) |
+| **No Backup: DELETE / DROP TABLE / DROP DATABASE** | Compare PITR, pg_dirtyread, pg_filedump, and PDU capabilities and boundaries | [Decision Guide →](docs/POSTGRESQL_RECOVERY_WITHOUT_BACKUP_ZH.md) · [No-Backup Recovery Paths](https://dul.net.cn/recovery/database-recovery/) · [DROP DATABASE Recovery](https://dul.net.cn/postgresql-drop-database-recovery/) · [DROP TABLE Recovery](https://dul.net.cn/postgresql-drop-table-recovery-without-backup/) · [TRUNCATE Recovery](https://dul.net.cn/postgresql-truncate-recovery/) |
 
 ---
 
@@ -439,6 +439,8 @@ Copyright © 2024-2025
 - **⚡ Features Overview**: [dul.net.cn/postgresql/](https://dul.net.cn/postgresql/)
 - **🚀 Quick Start Guide**: [dul.net.cn/quickstart/](https://dul.net.cn/quickstart/)
 - **📚 Documentation**: [dul.net.cn/recovery/pgdul/](https://dul.net.cn/recovery/pgdul/)
+- **📖 Recovery Guide Index**: [dul.net.cn/recovery/](https://dul.net.cn/recovery/)
+- **🗄️ PostgreSQL DROP DATABASE Recovery**: [dul.net.cn/postgresql-drop-database-recovery/](https://dul.net.cn/postgresql-drop-database-recovery/)
 - **💬 GitHub Issues**: [github.com/wublabdubdub/PDU-PostgresqlDataUnloader/issues](https://github.com/wublabdubdub/PDU-PostgresqlDataUnloader/issues)
 - **📂 GitHub Repository**: [github.com/wublabdubdub/PDU-PostgresqlDataUnloader](https://github.com/wublabdubdub/PDU-PostgresqlDataUnloader)
 
@@ -758,7 +760,7 @@ PDU> restore upd <TxID>;         -- 恢复 UPDATE 前的值
 | **数据库损坏** | 整个数据库损坏或字典全毁——重建目录并导出数据 | [打开指南 →](https://dul.net.cn/postgresql-offline-export/) |
 | **记录误删** | 直接解析现存 WAL 精准捞回被删原始行 | [打开指南 →](https://dul.net.cn/postgresql-deleted-rows-field-notes/) |
 | **记录误更新** | 解析现存 WAL 还原 UPDATE 前的原始字段值 | [打开指南 →](https://dul.net.cn/recovery/pgdul/#section-2) |
-| **无备份：DELETE / DROP TABLE / DROP DATABASE** | 工具选型与适用边界对比 | [查看对比文档 →](docs/POSTGRESQL_RECOVERY_WITHOUT_BACKUP_ZH.md) |
+| **无备份：DELETE / DROP TABLE / DROP DATABASE** | 工具选型与适用边界对比 | [查看对比文档 →](docs/POSTGRESQL_RECOVERY_WITHOUT_BACKUP_ZH.md) · [PG 删库恢复（DROP DATABASE）](https://dul.net.cn/postgresql-drop-database-recovery/) · [PG 无备份与恢复路径决策](https://dul.net.cn/recovery/database-recovery/) · [DROP TABLE 删表恢复](https://dul.net.cn/postgresql-drop-table-recovery-without-backup/) · [TRUNCATE 清表恢复](https://dul.net.cn/postgresql-truncate-recovery/) |
 
 ---
 
@@ -905,6 +907,8 @@ sudo yum install gcc lz4-devel zlib-devel
 - **⚡ 功能特性概览**：[dul.net.cn/postgresql/](https://dul.net.cn/postgresql/)
 - **🚀 快速开始指南**：[dul.net.cn/quickstart/](https://dul.net.cn/quickstart/)
 - **📚 技术文档**：[dul.net.cn/recovery/pgdul/](https://dul.net.cn/recovery/pgdul/)
+- **📖 恢复指南总目录**：[dul.net.cn/recovery/](https://dul.net.cn/recovery/)
+- **🗄️ PostgreSQL 删库恢复（DROP DATABASE）**：[dul.net.cn/postgresql-drop-database-recovery/](https://dul.net.cn/postgresql-drop-database-recovery/)
 - **💬 GitHub Issues**：[github.com/wublabdubdub/PDU-PostgresqlDataUnloader/issues](https://github.com/wublabdubdub/PDU-PostgresqlDataUnloader/issues)
 - **📂 GitHub 仓库**：[github.com/wublabdubdub/PDU-PostgresqlDataUnloader](https://github.com/wublabdubdub/PDU-PostgresqlDataUnloader)
 
